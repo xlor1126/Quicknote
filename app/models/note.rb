@@ -5,8 +5,8 @@
 #  id          :integer          not null, primary key
 #  title       :string
 #  body        :text
-#  author_id   :integer
-#  notebook_id :integer
+#  author_id   :integer          not null
+#  notebook_id :integer          not null
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
 #
@@ -19,8 +19,10 @@ class Note < ActiveRecord::Base
     foreign_key: :author_id
   )
   belongs_to :notebook
+  has_many :taggings
+  has_many :tags, through: :taggings, source: :tag
 
-  validates :author, presence: true
+  validates :author, :notebook, presence: true
 
 
 end
