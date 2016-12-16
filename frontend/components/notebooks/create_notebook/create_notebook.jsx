@@ -32,7 +32,7 @@ class CreateNotebookModal extends React.Component {
       this.props.createNotebook(notebook);
       this.props.closeModal();
       this.props.closeDrawer();
-      
+
     }
   }
 
@@ -48,7 +48,12 @@ class CreateNotebookModal extends React.Component {
             value={this.state.title}
             onChange={this.update("title")}
             className="notebook-form-title" />
+          <br/>
 
+          <button
+            className="create-cancel-button"
+            onClick={ this.props.closeModal }>Cancel
+          </button>
           <input className="notebook-form-submit" type="submit" value="Create notebook"/>
         </form>
       </div>
